@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Vitor Campos | Designer</title>
+  <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="content">
+      <img src="foto 1.png" class="perfil">
+      <h1>Vitor Campos</h1>
+      <p>Flyers • Social Media • Design Impactante</p>
+      <a href="#portfolio" class="btn" id="btnPortfolio">Ver Portfólio</a>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio" class="portfolio">
+    <h2>Meus Trabalhos</h2>
+
+    <div class="grid">
+      <div class="card"><img src="flyer1.png"></div>
+      <div class="card"><img src="flyer2.png"></div>
+      <div class="card"><img src="flyer3.png"></div>
+      <div class="card"><img src="flyer4.png"></div>
+      <div class="card"><img src="flyer5.png"></div>
+      <div class="card"><img src="flyer6.png"></div>
+    </div>
+
+    <div class="grid extra">
+      <div class="card"><img src="flyer7.png"></div>
+      <div class="card"><img src="flyer8.png"></div>
+      <div class="card"><img src="flyer9.png"></div>
+      <div class="card"><img src="flyer10.png"></div>
+      <div class="card"><img src="flyer11.png"></div>
+      <div class="card"><img src="flyer12.png"></div>
+      <div class="card"><img src="flyer13.png"></div>
+      <div class="card"><img src="flyer14.png"></div>
+      <div class="card"><img src="flyer15.png"></div>
+      <div class="card"><img src="flyer16.png"></div>
+      <div class="card"><img src="flyer17.png"></div>
+      <div class="card"><img src="flyer18.png"></div>
+    </div>
+
+    <button class="btn" onclick="mostrarMais()">Ver mais projetos</button>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <span id="fechar">&times;</span>
+    <span id="prev">&#10094;</span>
+    <img id="img-grande">
+    <span id="next">&#10095;</span>
+  </div>
+<!-- CONTATO -->
+<section class="contato">
+  <h2>Contato</h2>
+
+  <div class="links">
+    <a href="https://wa.me/54996260177" target="_blank" class="link">
+      <i class="fa-brands fa-whatsapp"></i>
+      WhatsApp
+    </a>
+
+    <a href="https://www.instagram.com/bet.vitor_/" target="_blank" class="link">
+      <i class="fa-brands fa-instagram"></i>
+      Instagram Principal
+    </a>
+
+    <a href="https://www.instagram.com/bet.designs/" target="_blank" class="link">
+      <i class="fa-brands fa-instagram"></i>
+      Portfólio de Flyers
+    </a>
+  </div>
+</section>
+  <script>
+  function mostrarMais() {
+    document.querySelector(".extra").style.display = "grid";
+    document.querySelector("button").style.display = "none";
+  }
+
+  const imagens = document.querySelectorAll(".card img");
+  const lightbox = document.getElementById("lightbox");
+  const imgGrande = document.getElementById("img-grande");
+
+  let indexAtual = 0;
+
+  imagens.forEach((img, index) => {
+    img.addEventListener("click", () => {
+      indexAtual = index;
+      mostrarImagem();
+      lightbox.classList.add("show"); // 🔥 AQUI
+    });
+  });
+
+  function mostrarImagem() {
+    imgGrande.src = imagens[indexAtual].src;
+  }
+
+  document.getElementById("prev").onclick = () => {
+    indexAtual = (indexAtual - 1 + imagens.length) % imagens.length;
+    mostrarImagem();
+  };
+
+  document.getElementById("next").onclick = () => {
+    indexAtual = (indexAtual + 1) % imagens.length;
+    mostrarImagem();
+  };
+
+  document.getElementById("fechar").onclick = () => {
+    lightbox.classList.remove("show"); // 🔥 AQUI
+  };
+
+  lightbox.onclick = (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove("show"); // 🔥 AQUI
+    }
+  };
+
+  const btnPortfolio = document.getElementById("btnPortfolio");
+  const portfolio = document.getElementById("portfolio");
+
+  btnPortfolio.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    portfolio.scrollIntoView({
+      behavior: "smooth"
+    });
+
+    // animação leve depois do scroll
+    setTimeout(() => {
+      portfolio.classList.add("ativo");
+    }, 500);
+  });
+</script>
+
+</body>
+</html>
